@@ -227,3 +227,107 @@ if (recsCarousel){
   setupClamp();
   sync();
 }
+
+// ---------- Show more: long sections start trimmed ----------
+function trimSection(items, keep, after, noun){
+  const extra = items.slice(keep);
+  if (!extra.length) return;
+  const more = `Show ${extra.length} more ${noun}`;
+  extra.forEach(el => el.classList.add('is-trimmed'));
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'show-more';
+  btn.setAttribute('aria-expanded', 'false');
+  btn.textContent = '+ ' + more;
+  after.insertAdjacentElement('afterend', btn);
+  btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    extra.forEach(el => {
+      el.classList.toggle('is-trimmed', !open);
+      if (open) el.classList.add('in-view');
+    });
+    btn.setAttribute('aria-expanded', open);
+    btn.textContent = open ? '− Show less' : '+ ' + more;
+  });
+}
+const timeline = document.querySelector('#experience .timeline');
+if (timeline) trimSection(Array.from(timeline.querySelectorAll(':scope > .timeline-item')), 2, timeline, 'roles');
+const skillsGrid = document.querySelector('#skills .skills-grid');
+if (skillsGrid) trimSection(Array.from(skillsGrid.querySelectorAll(':scope > .skill-card:not(.skill-card-wide)')), 3, skillsGrid, 'skill groups');
+
+// ---------- Workspace: on laptops, a side index and one section at a time ----------
+const ws = document.getElementById('ws');
+if (ws){
+  const names = { about: 'about', lead: 'leadership', products: 'products', experience: 'experience',
+    recommendations: 'recommendations', postmortem: 'postmortem', skills: 'skills', contact: 'contact' };
+  const panels = Array.from(document.querySelectorAll('#wsPanels > section[id]'));
+  const ids = panels.map(p => p.id);
+  const wsNav = document.getElementById('wsNav');
+  const pad2 = n => String(n).padStart(2, '0');
+  const mq = window.matchMedia('(min-width: 1100px)');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paged = false;
+  let current = null;
+
+  wsNav.innerHTML = '<p>career.spec.ts</p>' +
+    ids.map((id, i) => `<a href="#${id}">${names[id] || id}<span>${pad2(i + 1)}</span></a>`).join('') +
+    '<div class="ws-progress"><i></i></div>';
+  const progressFill = wsNav.querySelector('.ws-progress i');
+
+  panels.forEach((panel, i) => {
+    const pager = document.createElement('nav');
+    pager.className = 'ws-pager';
+    pager.setAttribute('aria-label', 'Section navigation');
+    const prevId = ids[i - 1], nextId = ids[i + 1];
+    pager.innerHTML =
+      (prevId ? `<a href="#${prevId}">← ./${names[prevId]}</a>` : '') +
+      (nextId ? `<a class="next" href="#${nextId}">Next: ./${names[nextId]} →</a>` : '');
+    (panel.querySelector(':scope > .container') || panel).appendChild(pager);
+  });
+
+  function show(id, scroll){
+    if (!ids.includes(id)) id = ids[0];
+    current = id;
+    panels.forEach(p => p.classList.toggle('is-current', p.id === id));
+    wsNav.querySelectorAll('a').forEach(a => a.setAttribute('aria-current', a.getAttribute('href') === '#' + id));
+    document.querySelectorAll('#navLinks a').forEach(a => a.setAttribute('aria-current', a.hash === '#' + id));
+    progressFill.style.width = ((ids.indexOf(id) + 1) / ids.length * 100) + '%';
+    document.getElementById(id).querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
+    // the recommendations carousel measures its cards, so it needs a nudge once visible
+    window.dispatchEvent(new Event('resize'));
+    if (scroll){
+      const top = ws.getBoundingClientRect().top + window.scrollY - 72;
+      window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });
+      if (location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
+    }
+  }
+
+  function setMode(){
+    paged = mq.matches;
+    document.body.classList.toggle('paged', paged);
+    if (paged) show(current || location.hash.slice(1), false);
+    else {
+      document.querySelectorAll('[aria-current]').forEach(a => a.removeAttribute('aria-current'));
+    }
+  }
+
+  document.addEventListener('click', e => {
+    if (!paged) return;
+    const a = e.target.closest('a[href*="#"]');
+    if (!a) return;
+    const url = new URL(a.href, location.href);
+    if (url.pathname !== location.pathname) return;
+    const id = url.hash.slice(1);
+    if (!ids.includes(id)) return;
+    e.preventDefault();
+    navLinks.classList.remove('open');
+    show(id, true);
+  });
+  window.addEventListener('hashchange', () => {
+    const id = location.hash.slice(1);
+    if (paged && ids.includes(id) && id !== current) show(id, true);
+  });
+  mq.addEventListener('change', setMode);
+  setMode();
+  if (paged && ids.includes(location.hash.slice(1))) window.addEventListener('load', () => show(location.hash.slice(1), true));
+}
