@@ -9,9 +9,9 @@ image: /assets/img/profile.jpg
 <section class="hero">
   <div class="hero-grid">
     <div class="hero-text">
-      <p class="prompt reveal">$ quality <b>--ai-native</b> --at-scale<i class="cursor" aria-hidden="true"></i></p>
-      <h1 class="reveal">Alejandro Sierra</h1>
-      <p class="hero-role reveal">Quality Engineering Manager &amp; Delivery Manager</p>
+      <p class="hero-status reveal"><span class="pulse" aria-hidden="true"></span>nightly build · all checks running</p>
+      <h1 class="reveal">Quality that runs while you <span class="hl">sleep.</span></h1>
+      <p class="hero-name reveal"><strong>Alejandro Sierra</strong> · Quality Engineering Manager &amp; Delivery Manager</p>
       <p class="hero-role-sub reveal">Head of QA · AI-native QA &amp; Delivery</p>
       <p class="hero-lead reveal">I lead Quality Engineering and Delivery for multi-team programs at large clients, with quality built into delivery rather than bolted on beside it.</p>
       <div class="hero-actions reveal">
@@ -19,23 +19,31 @@ image: /assets/img/profile.jpg
         <a class="btn btn-ghost" href="#products">See products</a>
       </div>
     </div>
-    <figure class="hero-photo reveal">
-      <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Photo of Alejandro Sierra" width="340" height="340" loading="eager" />
-    </figure>
-    <ul class="hero-stats" aria-label="Key results">
-      <li class="stat"><span class="stat-num" data-count="88" data-suffix="%">88%</span><span class="stat-label">fewer production incidents</span></li>
-      <li class="stat"><span class="stat-num" data-count="863">863</span><span class="stat-label">defects stopped before the business</span></li>
-      <li class="stat"><span class="stat-num" data-count="25" data-suffix="+">25+</span><span class="stat-label">teams under the quality strategy</span></li>
-      <li class="stat"><span class="stat-num" data-count="52">52</span><span class="stat-label">Jira projects tracked automatically</span></li>
-      <li class="stat"><span class="stat-num" data-count="65" data-suffix="+">65+</span><span class="stat-label">repositories covered</span></li>
-    </ul>
+    <div class="hero-visual reveal">
+      <figure class="hero-photo">
+        <img src="{{ '/assets/img/profile.jpg' | relative_url }}" alt="Photo of Alejandro Sierra" width="390" height="440" loading="eager" />
+        <figcaption class="hero-badge">● Head of QA · AI-native</figcaption>
+      </figure>
+      <div class="term" aria-label="Key results">
+        <div class="term-bar"><i></i><i></i><i></i><code>npx playwright test career.spec.ts</code></div>
+        <ul class="term-body">
+          <li class="muted" style="--d:0">Running 5 tests using 1 worker</li>
+          <li style="--d:1"><span class="ok">✓</span> <b class="stat-num" data-count="863">863</b> defects stopped before the business</li>
+          <li style="--d:2"><span class="ok">✓</span> <b class="stat-num" data-count="52">52</b> Jira projects tracked automatically</li>
+          <li style="--d:3"><span class="ok">✓</span> <b class="stat-num" data-count="65" data-suffix="+">65+</b> repositories covered</li>
+          <li style="--d:4"><span class="ok">✓</span> 56 engineers, one delivery rhythm</li>
+          <li style="--d:5"><span class="ok">✓</span> agentic QA pipeline: 47% → 80%</li>
+          <li class="pass" style="--d:6">5 passed · ready for production<i class="cursor" aria-hidden="true"></i></li>
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- ABOUT -->
 <section id="about" class="section">
   <div class="container">
-    <p class="section-eyebrow reveal">About</p>
+    <p class="section-eyebrow reveal">describe('about')</p>
     <h2 class="section-title reveal">Programs that land on time and hold together afterwards</h2>
     <div class="about-grid">
       <div class="about-copy reveal">
@@ -59,7 +67,7 @@ image: /assets/img/profile.jpg
 <!-- LEADERSHIP -->
 <section id="lead" class="section section-alt">
   <div class="container">
-    <p class="section-eyebrow reveal">Leadership</p>
+    <p class="section-eyebrow reveal">describe('leadership')</p>
     <h2 class="section-title reveal">What I lead, whatever the title</h2>
     <ol class="leads">
       <li class="reveal"><span class="idx">01</span><h3>People</h3><p>Hiring and exits, annual performance and salary reviews, mentoring and growth plans. I turn manual testers into automation engineers and SDETs.</p></li>
@@ -75,26 +83,26 @@ image: /assets/img/profile.jpg
 <!-- PRODUCTS -->
 <section id="products" class="section">
   <div class="container">
-    <p class="section-eyebrow reveal">Products</p>
+    <p class="section-eyebrow reveal">describe('products')</p>
     <h2 class="section-title reveal">AI-native products for quality and delivery</h2>
     <div class="products-grid">
       <a class="product-card reveal" href="{{ '/products/qa-autopilot/' | relative_url }}">
-        <span class="product-kicker">Quality engineering</span>
+        <span class="product-kicker">it('turns a spec into a quality plan')</span>
         <h3>QA Autopilot</h3>
         <p>Turns a functional specification into a complete, versioned quality plan across API, web, mobile, performance, security and accessibility, from day one.</p>
-        <span class="product-more">How it works →</span>
+        <span class="product-more"><b>✓ passed</b> · How it works →</span>
       </a>
       <a class="product-card reveal" href="{{ '/products/delivery-radar/' | relative_url }}">
-        <span class="product-kicker">Delivery management</span>
+        <span class="product-kicker">it('audits any team in minutes')</span>
         <h3>Delivery Radar</h3>
         <p>Audits any team from Jira and GitLab, GitHub or Bitbucket against 23 rules, and returns prioritized findings backed by evidence.</p>
-        <span class="product-more">How it works →</span>
+        <span class="product-more"><b>✓ passed</b> · How it works →</span>
       </a>
-      <a class="product-card reveal" href="{{ '/products/agentic-qa-xray/' | relative_url }}">
-        <span class="product-kicker">Sngular × Xray webinar</span>
+      <a class="product-card featured reveal" href="{{ '/products/agentic-qa-xray/' | relative_url }}">
+        <span class="product-kicker">it('traces every failure to Jira')</span>
         <h3>Agentic QA with Xray, Playwright &amp; AI</h3>
         <p>Rovo and Xray AI turn user stories into BDD tests, Claude orchestrates through MCP, Playwright runs in Bitbucket Pipelines and every failure becomes a Jira defect.</p>
-        <span class="product-more">How it works →</span>
+        <span class="product-more"><b>✓ passed</b> · How it works →</span>
       </a>
     </div>
   </div>
@@ -103,7 +111,7 @@ image: /assets/img/profile.jpg
 <!-- EXPERIENCE -->
 <section id="experience" class="section section-alt">
   <div class="container">
-    <p class="section-eyebrow reveal">Track record</p>
+    <p class="section-eyebrow reveal">git log --experience</p>
     <h2 class="section-title reveal">Experience</h2>
 
     <div class="timeline">
@@ -200,7 +208,7 @@ image: /assets/img/profile.jpg
 <!-- POSTMORTEM -->
 <section id="postmortem" class="section section-alt">
   <div class="container">
-    <p class="section-eyebrow reveal">postmortem --log</p>
+    <p class="section-eyebrow reveal">git log --field-notes</p>
     <h2 class="section-title reveal">Field notes: delivery, quality &amp; AI-native leadership</h2>
 
     {% assign pm_posts = site.posts | slice: 0, 4 %}
@@ -211,7 +219,7 @@ image: /assets/img/profile.jpg
         <div class="cl-rail"><div class="cl-dot"></div></div>
         <a class="cl-card" href="{{ post.url | relative_url }}">
           <div class="cl-main">
-            <p class="cl-ver">{{ post.date | date: "v%Y.%m.%d" }}</p>
+            <p class="cl-ver">{{ post.date | date: "%Y-%m-%d" }}{% if forloop.first %} · <span class="cl-head">HEAD</span>{% endif %}</p>
             <h3>{{ post.title }}</h3>
             {% if post.subtitle %}<p class="sub">{{ post.subtitle }}</p>{% endif %}
             {% if post.tags.size > 0 %}
@@ -238,7 +246,7 @@ image: /assets/img/profile.jpg
 <!-- SKILLS -->
 <section id="skills" class="section">
   <div class="container">
-    <p class="section-eyebrow reveal">Capabilities</p>
+    <p class="section-eyebrow reveal">ls ./skills</p>
     <h2 class="section-title reveal">Skills, tools &amp; certifications</h2>
     <div class="skills-grid">
       <div class="skill-card reveal">
@@ -276,8 +284,8 @@ image: /assets/img/profile.jpg
 <!-- CONTACT -->
 <section id="contact" class="section contact-section">
   <div class="container contact-inner reveal">
-    <p class="section-eyebrow">Contact</p>
-    <h2 class="section-title">Let's talk about your next program</h2>
+    <p class="section-eyebrow">$ contact --now</p>
+    <h2 class="section-title">Next release: your program.</h2>
     <p class="contact-lead">Open to conversations about delivery, quality engineering and AI-native tooling for complex programs.</p>
     <div class="contact-cards">
       <a class="contact-card js-mail" href="https://www.linkedin.com/in/alejandro-sierra/" data-u="alejandrosierraarias" data-d="hotmail.com"><span class="contact-label">Email</span><span class="contact-value">alejandrosierraarias [at] hotmail.com</span></a>
