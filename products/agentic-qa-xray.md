@@ -1,7 +1,7 @@
 ---
 layout: product
 title: "Agentic QA with Xray, Playwright & AI"
-kicker: "solution · Sngular × Xray webinar"
+kicker: "solution: Sngular × Xray webinar"
 subtitle: "The end-to-end flow behind the webinar \"From Tests to Intelligence\", designed and built from the first briefing to the live demo."
 description: "An agentic QA flow on the Atlassian stack: Jira and Xray, Rovo and Xray AI, Claude through MCP, Playwright in Bitbucket Pipelines and automatic defects."
 permalink: /products/agentic-qa-xray/

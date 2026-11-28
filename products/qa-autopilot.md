@@ -1,7 +1,7 @@
 ---
 layout: product
 title: "QA Autopilot"
-kicker: "product · quality engineering"
+kicker: "product: quality engineering"
 subtitle: "From a functional specification to a complete, versioned quality plan on day one."
 description: "QA Autopilot turns a functional specification into a complete, versioned quality plan across API, web, mobile, performance, security and accessibility."
 permalink: /products/qa-autopilot/

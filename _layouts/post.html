@@ -7,7 +7,7 @@ layout: default
 
     <p class="pm-post-meta">
       <span class="cl-ver">{{ page.date | date: "v%Y.%m.%d" }}</span>
-      <span class="dot">·</span>
+      <span class="dot" aria-hidden="true">/</span>
       <span>{{ page.content | strip_html | number_of_words | divided_by: 200 | at_least: 1 }} min read</span>
     </p>
 

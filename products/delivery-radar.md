@@ -1,7 +1,7 @@
 ---
 layout: product
 title: "Delivery Radar"
-kicker: "product · delivery management"
+kicker: "product: delivery management"
 subtitle: "Audit any team from its real tools, with the same criteria, and get prioritized findings backed by evidence."
 description: "Delivery Radar connects to Jira and to GitLab, GitHub or Bitbucket, applies 23 rules across 8 dimensions and returns prioritized, evidence-backed findings."
 permalink: /products/delivery-radar/
