@@ -94,7 +94,7 @@ None of them was about generating more tests faster. **People wanted to know how
 
 ## 2. Why the session worked: synergy
 
-The session combined two sides. I had the idea, and we shaped it into a session together with Jaime Capitel and Bryan Perdomo. I then built the technical solution, and María Vilarullo taught it live in the workshop. Jaime, Bryan, María and Sngular's Atlassian team brought deep knowledge of the Atlassian and Xray ecosystem: what the tools can do, how they integrate, and how they land in enterprise environments.
+The session combined two sides. Together with Jaime Capitel and Bryan Perdomo, we turned the idea into a session. I then built the technical solution, and María Vilarullo taught it live in the workshop. Jaime, Bryan, María and Sngular's Atlassian team brought deep knowledge of the Atlassian and Xray ecosystem: what the tools can do, how they integrate, and how they land in enterprise environments.
 
 My side is quality engineering and delivery: automation, software quality and delivery, with AI in each of them. I work across the whole chain: find the real need, choose the solution that makes sense, implement it, make it scale and keep iterating.
 
