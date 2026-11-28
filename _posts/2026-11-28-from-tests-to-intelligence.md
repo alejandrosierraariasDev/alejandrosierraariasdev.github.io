@@ -2,7 +2,7 @@
 title: "From Tests to Intelligence: what an agentic QA workshop taught me about the future of quality"
 subtitle: "What the audience asked, why the session worked, and why AI makes QA more strategic, not less."
 description: "From 47% to 80%: what an agentic QA pipeline with Jira, Xray, Playwright and Claude taught me about traceability, human judgement and the future of QA."
-date: 2026-11-30
+date: 2026-11-28
 tags: [ai-native, quality]
 cover: /assets/img/postmortem/from-tests-to-intelligence/cover.png
 image: /assets/img/postmortem/from-tests-to-intelligence/og.png
