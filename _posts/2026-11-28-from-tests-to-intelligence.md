@@ -24,7 +24,7 @@ The demo connected the full quality cycle inside the Atlassian ecosystem:
 
 From story to test to result to defect, with no manual glue in between.
 
-> User story → BDD tests (Rovo + Xray AI) → Playwright run (Bitbucket, nightly) → Results traced to Xray → Jira defect on failure · Claude orchestrates every step through MCP
+> User story → BDD tests (Rovo + Xray AI) → Playwright run (Bitbucket, nightly) → Results traced to Xray → Jira defect on failure. Claude orchestrates every step through MCP.
 
 ## Behind the demo: what the real suite taught us
 
