@@ -588,16 +588,20 @@ p,figure,blockquote{margin:0}
 .ws-nav{display:none}
 .ws-pager{display:none}
 @media (min-width:1100px){
-  body.paged .ws{max-width:var(--maxw);margin:0 auto;padding:40px clamp(16px,5vw,64px) 60px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:48px;align-items:start}
-  body.paged .ws-nav{display:block;position:sticky;top:96px;border-left:1px solid var(--border);padding:4px 0}
-  body.paged .ws-nav p{font:500 11px var(--font-mono);color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;padding-left:18px}
-  body.paged .ws-nav a{display:flex;gap:0;padding:8px 0 8px 18px;margin-left:-1px;border-left:2px solid transparent;font:400 13px var(--font-mono);color:var(--text-dim);transition:color .2s,border-color .2s}
+  body.paged .ws{max-width:var(--maxw);margin:0 auto;padding:40px clamp(16px,5vw,64px) 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
+  body.paged .ws-nav{display:block;position:sticky;top:96px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px 16px}
+  body.paged .ws-nav p{font:500 11px var(--font-mono);color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;padding:0 12px}
+  body.paged .ws-nav a{display:flex;align-items:center;gap:0;padding:9px 12px;border-radius:9px;font:400 14px var(--font-mono);color:var(--text-dim);transition:color .2s,background .2s}
   body.paged .ws-nav a::before{content:"./";color:var(--text-faint)}
-  body.paged .ws-nav a span{margin-left:auto;padding-left:12px;color:var(--text-faint)}
-  body.paged .ws-nav a:hover{color:var(--text)}
-  body.paged .ws-nav a[aria-current="true"]{color:var(--accent);border-left-color:var(--accent)}
-  body.paged .ws-progress{height:2px;background:var(--border);margin:16px 0 0 18px;border-radius:2px;overflow:hidden}
+  body.paged .ws-nav a span{margin-left:auto;padding-left:12px;font-size:12px;color:var(--text-faint)}
+  body.paged .ws-nav a:hover{color:var(--text);background:var(--surface-hover)}
+  body.paged .ws-nav a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
+  body.paged .ws-nav a[aria-current="true"] span{color:var(--accent)}
+  body.paged .ws-progress{height:2px;background:var(--border);margin:14px 12px 0;border-radius:2px;overflow:hidden}
   body.paged .ws-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+  /* the side index carries the navigation, so the header keeps only the logo and the CTA */
+  body.paged .nav-links{display:none}
+  body.paged .nav-inner{justify-content:space-between}
   body.paged .ws-panels{min-width:0;min-height:60vh}
   body.paged .ws-panels>section{display:none;padding:0;background:none}
   body.paged .ws-panels>section.is-current{display:block;animation:wsIn .4s ease}
@@ -608,7 +612,6 @@ p,figure,blockquote{margin:0}
   body.paged .ws-pager a{font:500 13px var(--font-mono);color:var(--text-dim);border:1px solid var(--border);border-radius:10px;padding:10px 16px;transition:color .2s,border-color .2s}
   body.paged .ws-pager a:hover{color:var(--accent);border-color:var(--accent)}
   body.paged .ws-pager .next{margin-left:auto}
-  body.paged .nav-links a[aria-current="true"]{color:var(--accent)}
 }
 @keyframes wsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){body.paged .ws-panels>section.is-current{animation:none}}
