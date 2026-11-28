@@ -4,12 +4,18 @@ document.getElementById('year').textContent = new Date().getFullYear();
 // ---------- Scroll progress bar ----------
 const progressBar = document.getElementById('progressBar');
 const nav = document.getElementById('nav');
+const brand = document.getElementById('brand');
+const brandRing = document.getElementById('brandRing');
 
 function onScroll(){
   const scrollTop = window.scrollY;
   const docHeight = document.documentElement.scrollHeight - window.innerHeight;
   const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
   progressBar.style.width = pct + '%';
+  if (brandRing){
+    brandRing.style.strokeDashoffset = 100 - pct;
+    brand.title = Math.round(100 - pct) + '% left to scroll';
+  }
   nav.classList.toggle('scrolled', scrollTop > 10);
 }
 document.addEventListener('scroll', onScroll, { passive: true });
@@ -295,6 +301,7 @@ if (ws){
     document.getElementById(id).querySelectorAll('.reveal').forEach(el => el.classList.add('in-view'));
     // the recommendations carousel measures its cards, so it needs a nudge once visible
     window.dispatchEvent(new Event('resize'));
+    onScroll();
     if (scroll){
       const top = ws.getBoundingClientRect().top + window.scrollY - 72;
       window.scrollTo({ top, behavior: reducedMotion ? 'auto' : 'smooth' });

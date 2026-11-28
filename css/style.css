@@ -52,7 +52,13 @@ p,figure,blockquote{margin:0}
 .nav{position:fixed;top:0;left:0;right:0;z-index:900;backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%);background:color-mix(in srgb,var(--bg) 70%,transparent);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
 .nav.scrolled{border-bottom-color:var(--border);background:color-mix(in srgb,var(--bg) 88%,transparent)}
 .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px clamp(16px,5vw,64px);display:flex;align-items:center;gap:24px}
-.brand{font:700 20px var(--font-head);margin-right:auto}
+.brand{font:700 20px var(--font-head);margin-right:auto;position:relative;display:inline-grid;place-items:center;width:48px;height:48px}
+.brand-text{position:relative;line-height:1}
+.brand-ring{position:absolute;inset:0;width:48px;height:48px;transform:rotate(-90deg)}
+.brand-ring circle{fill:none;stroke-width:2.5}
+.brand-ring-track{stroke:var(--border)}
+.brand-ring-fill{stroke:var(--accent);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .12s linear}
+.progress-bar{display:none}
 .brand .dot{color:var(--accent)}
 .nav-links{display:flex;gap:22px;font:500 13px var(--font-mono)}
 .nav-links a{color:var(--text-dim);transition:color .2s}
@@ -588,8 +594,9 @@ p,figure,blockquote{margin:0}
 .ws-nav{display:none}
 .ws-pager{display:none}
 @media (min-width:1100px){
-  body.paged .ws{max-width:var(--maxw);margin:0 auto;padding:40px clamp(16px,5vw,64px) 60px;display:grid;grid-template-columns:250px minmax(0,1fr);gap:48px;align-items:start}
-  body.paged .ws-nav{display:block;position:sticky;top:96px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px 16px}
+  body.paged{padding-left:244px}
+  body.paged .ws{max-width:var(--maxw);margin:0 auto;padding:40px clamp(16px,5vw,64px) 60px}
+  body.paged .ws-nav{display:block;position:fixed;z-index:800;left:20px;top:96px;width:208px;max-height:calc(100vh - 116px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px 16px}
   body.paged .ws-nav p{font:500 11px var(--font-mono);color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;padding:0 12px}
   body.paged .ws-nav a{display:flex;align-items:center;gap:0;padding:9px 12px;border-radius:9px;font:400 14px var(--font-mono);color:var(--text-dim);transition:color .2s,background .2s}
   body.paged .ws-nav a::before{content:"./";color:var(--text-faint)}
