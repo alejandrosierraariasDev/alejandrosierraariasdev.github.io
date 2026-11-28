@@ -265,7 +265,7 @@ if (skillsGrid) trimSection(Array.from(skillsGrid.querySelectorAll(':scope > .sk
 const ws = document.getElementById('ws');
 if (ws){
   const names = { about: 'about', lead: 'leadership', products: 'products', experience: 'experience',
-    recommendations: 'recommendations', postmortem: 'postmortem', skills: 'skills', contact: 'contact' };
+    recommendations: 'recommendations', postmortem: 'Post<em>{Mortem}</em>', skills: 'skills' };
   const sections = Array.from(document.querySelectorAll('#wsPanels > section[id]'));
   const ids = sections.map(sec => sec.id);
   const wsNav = document.getElementById('wsNav');
