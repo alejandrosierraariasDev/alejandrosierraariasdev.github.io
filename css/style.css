@@ -85,9 +85,6 @@ p,figure,blockquote{margin:0}
 .hero-actions{margin-top:28px;display:flex;gap:12px;flex-wrap:wrap}
 .hero .btn-ghost{border-color:rgba(255,255,255,.3);color:#fff}
 .hero .btn-ghost:hover{background:rgba(255,255,255,.08);border-color:#fff}
-.hero-cv{margin-top:16px;font:400 13px var(--font-mono);color:#cfe9ff}
-.hero-cv a{color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
-.hero-cv a:hover{border-color:#fff}
 .hero-photo{justify-self:end;width:min(340px,80vw);aspect-ratio:1;border-radius:28px;padding:4px;background:linear-gradient(140deg,var(--amber),var(--accent),var(--accent-2));box-shadow:var(--shadow)}
 .hero-photo img{width:100%;height:100%;object-fit:cover;border-radius:24px}
 .hero-stats{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;border-top:1px solid rgba(255,255,255,.2)}
