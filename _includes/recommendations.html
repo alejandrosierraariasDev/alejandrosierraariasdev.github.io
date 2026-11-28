@@ -5,40 +5,55 @@
     <h2 class="section-title reveal">In their words</h2>
     <p class="recs-lede reveal">What engineers on my teams wrote about working with me, from my LinkedIn recommendations.</p>
 
-    <div class="recs-carousel reveal">
-      <div class="recs-track" id="recsTrack" tabindex="0" role="region" aria-label="Recommendations, scroll horizontally">
-        {% for r in site.data.recommendations %}
-        <article class="rec-card">
-          {% assign paras = r.text | split: "
+    <div class="recs-carousel reveal at-start" id="recsCarousel">
+      <div class="recs-viewport">
+        <div class="recs-track" id="recsTrack" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Recommendations. Use the arrow keys or swipe to move between them.">
+          {% for r in site.data.recommendations %}
+          <article class="rec-card" aria-roledescription="slide" aria-label="{{ forloop.index }} of {{ forloop.length }}: {{ r.name }}">
+            <div class="rec-body" id="recBody{{ forloop.index }}">
+              {% assign paras = r.text | split: "
 
 " %}
-          <blockquote class="rec-text">
-            {% for p in paras %}<p>{{ p }}</p>{% endfor %}
-          </blockquote>
-          {% if r.original %}
-          {% assign oparas = r.original | split: "
+              <blockquote class="rec-text">
+                {% for p in paras %}<p>{{ p }}</p>{% endfor %}
+              </blockquote>
+              {% if r.original %}
+              {% assign oparas = r.original | split: "
 
 " %}
-          <details class="rec-original">
-            <summary>Translated from Spanish · see original</summary>
-            <div lang="es">{% for p in oparas %}<p>{{ p }}</p>{% endfor %}</div>
-          </details>
-          {% endif %}
-          <footer class="rec-who">
-            <span class="rec-avatar" aria-hidden="true">{{ r.initials }}</span>
-            <span>
-              <strong>{{ r.name }}</strong>
-              <span class="rec-meta">{{ r.role }} · {{ r.relation }} · {{ r.date }}</span>
-            </span>
-          </footer>
-        </article>
-        {% endfor %}
+              <details class="rec-original">
+                <summary>Translated from Spanish · see original</summary>
+                <div lang="es">{% for p in oparas %}<p>{{ p }}</p>{% endfor %}</div>
+              </details>
+              {% endif %}
+            </div>
+            <button type="button" class="rec-more" aria-expanded="false" aria-controls="recBody{{ forloop.index }}" hidden>
+              <span class="rec-more-label">Read more</span>
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <footer class="rec-who">
+              <span class="rec-avatar" aria-hidden="true">{{ r.initials }}</span>
+              <span>
+                <strong>{{ r.name }}</strong>
+                <span class="rec-meta">{{ r.role }} · {{ r.relation }} · {{ r.date }}</span>
+              </span>
+            </footer>
+          </article>
+          {% endfor %}
+        </div>
+
+        <button type="button" class="recs-arrow recs-arrow-prev" id="recsPrev" aria-label="Previous recommendation" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="recs-arrow recs-arrow-next" id="recsNext" aria-label="Next recommendation" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
       </div>
 
-      <div class="recs-controls" id="recsControls" hidden>
-        <button type="button" class="recs-btn" id="recsPrev" aria-label="Previous recommendation">←</button>
-        <button type="button" class="recs-btn" id="recsNext" aria-label="Next recommendation">→</button>
-        <div class="recs-dots" id="recsDots" aria-hidden="true"></div>
+      <div class="recs-bar" id="recsBar" hidden>
+        <span class="recs-count" aria-live="polite"><b id="recsCurrent">01</b> / <span id="recsTotal">06</span></span>
+        <div class="recs-progress" id="recsProgress"></div>
+        <span class="recs-hint" aria-hidden="true">Swipe or drag</span>
       </div>
     </div>
 

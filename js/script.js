@@ -97,35 +97,133 @@ document.querySelectorAll('.js-mail').forEach(a => {
   if (v) v.textContent = addr;
 });
 
+
 // ---------- Recommendations carousel ----------
-const recsTrack = document.getElementById('recsTrack');
-if (recsTrack){
-  const controls = document.getElementById('recsControls');
+const recsCarousel = document.getElementById('recsCarousel');
+if (recsCarousel){
+  const track = document.getElementById('recsTrack');
   const prev = document.getElementById('recsPrev');
   const next = document.getElementById('recsNext');
-  const dots = document.getElementById('recsDots');
-  const cards = Array.from(recsTrack.children);
-  const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(recsTrack).columnGap || 20);
-  const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const bar = document.getElementById('recsBar');
+  const progress = document.getElementById('recsProgress');
+  const current = document.getElementById('recsCurrent');
+  const cards = Array.from(track.querySelectorAll('.rec-card'));
+  const pad = n => String(n).padStart(2, '0');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  dots.innerHTML = cards.map(() => '<i></i>').join('');
-  controls.hidden = false;
+  recsCarousel.classList.add('js');
+  document.getElementById('recsTotal').textContent = pad(cards.length);
+  progress.innerHTML = cards.map((c, i) =>
+    `<button type="button" aria-label="Go to recommendation ${i + 1}"></button>`).join('');
+  const segs = Array.from(progress.children);
+  prev.hidden = next.hidden = bar.hidden = false;
 
-  function sync(){
-    const max = recsTrack.scrollWidth - recsTrack.clientWidth;
-    const atEnd = recsTrack.scrollLeft >= max - 4;
-    const i = atEnd ? cards.length - 1 : Math.round(recsTrack.scrollLeft / step());
-    Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === i));
-    prev.disabled = recsTrack.scrollLeft <= 4;
-    next.disabled = atEnd;
+  // --- "Read more" on long cards ---
+  function setupClamp(){
+    cards.forEach(card => {
+      const body = card.querySelector('.rec-body');
+      const btn = card.querySelector('.rec-more');
+      if (body.classList.contains('is-open')) return;
+      body.classList.remove('is-clamped');
+      const limit = parseFloat(getComputedStyle(recsCarousel).getPropertyValue('--rec-clamp'));
+      const long = body.scrollHeight > limit + 24;
+      body.classList.toggle('is-clamped', long);
+      btn.hidden = !long;
+    });
   }
-  prev.addEventListener('click', () => recsTrack.scrollBy({ left: -step(), behavior: smooth() }));
-  next.addEventListener('click', () => recsTrack.scrollBy({ left: step(), behavior: smooth() }));
-  recsTrack.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight'){ e.preventDefault(); next.click(); }
-    if (e.key === 'ArrowLeft'){ e.preventDefault(); prev.click(); }
+  function setOpen(card, open){
+    const body = card.querySelector('.rec-body');
+    const btn = card.querySelector('.rec-more');
+    btn.setAttribute('aria-expanded', open);
+    btn.querySelector('.rec-more-label').textContent = open ? 'Show less' : 'Read more';
+    body.classList.toggle('is-open', open);
+    body.style.maxHeight = open ? body.scrollHeight + 'px' : '';
+    if (open) body.addEventListener('transitionend', () => {
+      if (body.classList.contains('is-open')) body.style.maxHeight = 'none';
+    }, { once: true });
+  }
+  cards.forEach(card => {
+    const body = card.querySelector('.rec-body');
+    const btn = card.querySelector('.rec-more');
+    btn.addEventListener('click', () => setOpen(card, btn.getAttribute('aria-expanded') !== 'true'));
+    // the original-language <details> changes height while open
+    const det = card.querySelector('details');
+    if (det) det.addEventListener('toggle', () => {
+      if (body.classList.contains('is-open')) body.style.maxHeight = 'none';
+    });
   });
-  recsTrack.addEventListener('scroll', sync, { passive: true });
-  window.addEventListener('resize', sync);
+
+  // --- Position, arrows, counter ---
+  const step = () => cards[1] ? cards[1].offsetLeft - cards[0].offsetLeft : track.clientWidth;
+  const index = () => Math.round(track.scrollLeft / step());
+  function goTo(i){
+    i = Math.max(0, Math.min(cards.length - 1, i));
+    track.scrollTo({ left: cards[i].offsetLeft - cards[0].offsetLeft, behavior: reduced ? 'auto' : 'smooth' });
+  }
+  function sync(){
+    const max = track.scrollWidth - track.clientWidth;
+    const atStart = track.scrollLeft <= 4;
+    const atEnd = track.scrollLeft >= max - 4;
+    const i = atEnd ? cards.length - 1 : index();
+    recsCarousel.classList.toggle('at-start', atStart);
+    recsCarousel.classList.toggle('at-end', atEnd);
+    prev.disabled = atStart;
+    next.disabled = atEnd;
+    current.textContent = pad(i + 1);
+    segs.forEach((s, k) => { s.classList.toggle('on', k <= i); s.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+    const view = track.getBoundingClientRect();
+    cards.forEach((c, k) => {
+      const r = c.getBoundingClientRect();
+      c.classList.toggle('is-active', k === i);
+      const inView = r.right > view.left + 40 && r.left < view.right - 40;
+      c.classList.toggle('is-visible', r.left >= view.left - 4 && r.right <= view.right + 4);
+      // an expanded card that leaves the view folds back so it doesn't leave a tall gap
+      if (!inView && c.querySelector('.rec-body.is-open')) setOpen(c, false);
+    });
+  }
+  prev.addEventListener('click', () => goTo(index() - 1));
+  next.addEventListener('click', () => goTo(index() + 1));
+  segs.forEach((s, k) => s.addEventListener('click', () => goTo(k)));
+  track.addEventListener('keydown', e => {
+    if (e.target !== track) return;
+    if (e.key === 'ArrowRight'){ e.preventDefault(); goTo(index() + 1); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); goTo(index() - 1); }
+  });
+  let ticking = false;
+  track.addEventListener('scroll', () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { sync(); ticking = false; });
+  }, { passive: true });
+
+  // --- Mouse drag (touch already swipes natively) ---
+  if (window.matchMedia('(pointer: fine)').matches){
+    track.classList.add('draggable');
+    let startX = 0, startScroll = 0, moved = false, down = false;
+    track.addEventListener('pointerdown', e => {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('button, summary, a')) return;
+      down = true; moved = false; startX = e.clientX; startScroll = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      const dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 6){ moved = true; track.classList.add('dragging'); }
+      if (moved) track.scrollLeft = startScroll - dx;
+    });
+    window.addEventListener('pointerup', e => {
+      if (!down) return;
+      down = false;
+      if (!moved) return;
+      track.classList.remove('dragging');
+      const dx = e.clientX - startX;
+      const from = Math.round(startScroll / step());
+      goTo(Math.abs(dx) > 60 ? from + (dx < 0 ? 1 : -1) : from);
+    });
+    track.addEventListener('click', e => { if (moved){ e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+  }
+
+  window.addEventListener('resize', () => { setupClamp(); sync(); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { setupClamp(); sync(); });
+  setupClamp();
   sync();
 }
