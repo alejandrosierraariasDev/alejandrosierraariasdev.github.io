@@ -77,7 +77,7 @@
             ${descHtml}
             <div class="cl-meta-row">
               <span class="cl-date">${escapeHtml(formatDate(post.date))}</span>
-              <span class="dot">·</span>
+              <span class="dot" aria-hidden="true">/</span>
               <span>${post.reading_time} min read</span>
             </div>
             ${tagsHtml}
