@@ -11,7 +11,7 @@ references:
     url: "https://www.youtube.com/watch?v=M4YaVUBPk0I"
 ---
 
-A few days ago Sngular and Xray ran *From Tests to Intelligence: Orchestrating Agentic QA with Xray, Playwright & AI*. More than 200 people registered. The idea started with me, and I had the chance to prepare the content and the script and to build the technical solution behind the demo, alongside a great team. Here is what I took away, beyond what we showed on screen.
+A few days ago Sngular and Xray ran *From Tests to Intelligence: Orchestrating Agentic QA with Xray, Playwright & AI*. More than 200 people registered. I had the chance to come up with the idea, prepare the content and the script, and build the technical solution behind the demo, alongside a great team. Here is what I took away, beyond what we showed on screen.
 
 ## What we built
 
