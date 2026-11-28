@@ -264,36 +264,52 @@ if (skillsGrid) trimSection(Array.from(skillsGrid.querySelectorAll(':scope > .sk
 // ---------- Side index: on laptops it stays on the left and marks where you are ----------
 const ws = document.getElementById('ws');
 if (ws){
-  const names = { about: 'about', lead: 'leadership', products: 'products', experience: 'experience',
-    recommendations: 'recommendations', postmortem: 'Post<em>{Mortem}</em>', skills: 'skills' };
-  const sections = Array.from(document.querySelectorAll('#wsPanels > section[id]'));
-  const ids = sections.map(sec => sec.id);
+  const tree = [
+    { id: 'about', label: 'about' },
+    { id: 'experience', label: 'experience', children: [
+      { id: 'lead', label: 'leadership' },
+      { id: 'products', label: 'products' },
+      { id: 'skills', label: 'skills' },
+      { id: 'recommendations', label: 'recommendations' }
+    ] },
+    { id: 'postmortem', label: 'Post<em>{Mortem}</em>' }
+  ];
+  const parentOf = {};
+  let html = '<p>career.spec.ts</p>';
+  tree.forEach((item, i) => {
+    html += `<a href="#${item.id}">${item.label}<span>${String(i + 1).padStart(2, '0')}</span></a>`;
+    (item.children || []).forEach(c => {
+      parentOf[c.id] = item.id;
+      html += `<a class="ws-sub" href="#${c.id}">${c.label}</a>`;
+    });
+  });
   const wsNav = document.getElementById('wsNav');
-  const pad2 = n => String(n).padStart(2, '0');
-  const mq = window.matchMedia('(min-width: 1100px)');
-
-  wsNav.innerHTML = '<p>career.spec.ts</p>' +
-    ids.map((id, i) => `<a href="#${id}">${names[id] || id}<span>${pad2(i + 1)}</span></a>`).join('') +
-    '<div class="ws-progress"><i></i></div>';
+  wsNav.innerHTML = html + '<div class="ws-progress"><i></i></div>';
   const links = Array.from(wsNav.querySelectorAll('a'));
   const progressFill = wsNav.querySelector('.ws-progress i');
-  let active = null;
+  const sections = Array.from(document.querySelectorAll('#wsPanels > section[id]'));
+  const mq = window.matchMedia('(min-width: 1100px)');
+  let active;
 
   function spy(){
     if (!document.body.classList.contains('railed')) return;
     const line = window.innerHeight * 0.35;
     let idx = -1;
     sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top <= line) idx = i; });
-    // at the very bottom, the last section counts even if it is short
     if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = sections.length - 1;
     if (idx === active) return;
     active = idx;
-    links.forEach((a, i) => a.setAttribute('aria-current', i === idx));
-    progressFill.style.width = idx < 0 ? '0' : ((idx + 1) / ids.length * 100) + '%';
+    const id = idx < 0 ? null : sections[idx].id;
+    links.forEach(a => {
+      const target = a.getAttribute('href').slice(1);
+      a.setAttribute('aria-current', target === id);
+      a.classList.toggle('is-parent', target === parentOf[id]);
+    });
+    progressFill.style.width = idx < 0 ? '0' : ((idx + 1) / sections.length * 100) + '%';
   }
   function setMode(){
     document.body.classList.toggle('railed', mq.matches);
-    active = null;
+    active = undefined;
     spy();
   }
   let spyTick = false;

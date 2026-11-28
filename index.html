@@ -68,50 +68,6 @@ image: /assets/img/profile.jpg
   </div>
 </section>
 
-<!-- LEADERSHIP -->
-<section id="lead" class="section section-alt">
-  <div class="container">
-    <p class="section-eyebrow reveal">describe('leadership')</p>
-    <h2 class="section-title reveal">What I lead, whatever the title</h2>
-    <ol class="leads">
-      <li class="reveal"><span class="idx">01</span><h3>People</h3><p>Hiring and exits, annual performance and salary reviews, mentoring and growth plans. I turn manual testers into automation engineers and SDETs.</p></li>
-      <li class="reveal"><span class="idx">02</span><h3>QE teams at large clients</h3><p>QE engineers and their projects across several enterprise clients at once, on programs with multi-million-euro budgets.</p></li>
-      <li class="reveal"><span class="idx">03</span><h3>Training and community</h3><p>Workshops and training programs for the QE chapter; talks on quality for developers, product, delivery and leadership.</p></li>
-      <li class="reveal"><span class="idx">04</span><h3>QE in agentic development</h3><p>Alliances with other roles to strengthen the QE role where development is done with AI agents.</p></li>
-      <li class="reveal"><span class="idx">05</span><h3>Executive reporting</h3><p>C-level and annual reports built on standardized metrics (DORA, quality KPIs).</p></li>
-      <li class="reveal"><span class="idx">06</span><h3>Commercial</h3><p>AI-driven QE and delivery sales initiatives with clients, RFPs, pre-sales and fixed-scope estimation.</p></li>
-    </ol>
-  </div>
-</section>
-
-<!-- PRODUCTS -->
-<section id="products" class="section">
-  <div class="container">
-    <p class="section-eyebrow reveal">describe('products')</p>
-    <h2 class="section-title reveal">AI-native products for quality and delivery</h2>
-    <div class="products-grid">
-      <a class="product-card reveal" href="{{ '/products/qa-autopilot/' | relative_url }}">
-        <span class="product-kicker">it('turns a spec into a quality plan')</span>
-        <h3>QA Autopilot</h3>
-        <p>Turns a functional specification into a complete, versioned quality plan across API, web, mobile, performance, security and accessibility, from day one.</p>
-        <span class="product-more"><b>✓ passed</b>&emsp;How it works →</span>
-      </a>
-      <a class="product-card reveal" href="{{ '/products/delivery-radar/' | relative_url }}">
-        <span class="product-kicker">it('audits any team in minutes')</span>
-        <h3>Delivery Radar</h3>
-        <p>Audits any team from Jira and GitLab, GitHub or Bitbucket against 23 rules, and returns prioritized findings backed by evidence.</p>
-        <span class="product-more"><b>✓ passed</b>&emsp;How it works →</span>
-      </a>
-      <a class="product-card featured reveal" href="{{ '/products/agentic-qa-xray/' | relative_url }}">
-        <span class="product-kicker">it('traces every failure to Jira')</span>
-        <h3>Agentic QA with Xray, Playwright &amp; AI</h3>
-        <p>Rovo and Xray AI turn user stories into BDD tests, Claude orchestrates through MCP, Playwright runs in Bitbucket Pipelines and every failure becomes a Jira defect.</p>
-        <span class="product-more"><b>✓ passed</b>&emsp;How it works →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
 <!-- EXPERIENCE -->
 <section id="experience" class="section section-alt">
   <div class="container">
@@ -207,42 +163,44 @@ image: /assets/img/profile.jpg
   </div>
 </section>
 
-{% include recommendations.html %}
-
-<!-- POSTMORTEM -->
-<section id="postmortem" class="section section-alt">
+<section id="lead" class="section">
   <div class="container">
-    <p class="section-eyebrow reveal">git log --field-notes</p>
-    <h2 class="section-title reveal">Field notes: delivery, quality &amp; AI-native leadership</h2>
+    <p class="section-eyebrow reveal">describe('leadership')</p>
+    <h2 class="section-title reveal">What I lead, whatever the title</h2>
+    <ol class="leads">
+      <li class="reveal"><span class="idx">01</span><h3>People</h3><p>Hiring and exits, annual performance and salary reviews, mentoring and growth plans. I turn manual testers into automation engineers and SDETs.</p></li>
+      <li class="reveal"><span class="idx">02</span><h3>QE teams at large clients</h3><p>QE engineers and their projects across several enterprise clients at once, on programs with multi-million-euro budgets.</p></li>
+      <li class="reveal"><span class="idx">03</span><h3>Training and community</h3><p>Workshops and training programs for the QE chapter; talks on quality for developers, product, delivery and leadership.</p></li>
+      <li class="reveal"><span class="idx">04</span><h3>QE in agentic development</h3><p>Alliances with other roles to strengthen the QE role where development is done with AI agents.</p></li>
+      <li class="reveal"><span class="idx">05</span><h3>Executive reporting</h3><p>C-level and annual reports built on standardized metrics (DORA, quality KPIs).</p></li>
+      <li class="reveal"><span class="idx">06</span><h3>Commercial</h3><p>AI-driven QE and delivery sales initiatives with clients, RFPs, pre-sales and fixed-scope estimation.</p></li>
+    </ol>
+  </div>
+</section>
 
-    {% assign pm_posts = site.posts | slice: 0, 4 %}
-    {% if pm_posts.size > 0 %}
-    <div class="cl-list">
-      {% for post in pm_posts %}
-      <div class="cl-row reveal">
-        <div class="cl-rail"><div class="cl-dot"></div></div>
-        <a class="cl-card" href="{{ post.url | relative_url }}">
-          <div class="cl-main">
-            <p class="cl-ver">{{ post.date | date: "%Y-%m-%d" }}{% if forloop.first %}&ensp; <span class="cl-head">HEAD</span>{% endif %}</p>
-            <h3>{{ post.title }}</h3>
-            {% if post.subtitle %}<p class="sub">{{ post.subtitle }}</p>{% endif %}
-            {% if post.tags.size > 0 %}
-            <div class="cl-tags">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</div>
-            {% endif %}
-          </div>
-          {% if post.cover %}
-          <div class="cl-cover"><img src="{{ post.cover | relative_url }}" alt="" loading="lazy" /></div>
-          {% endif %}
-        </a>
-      </div>
-      {% endfor %}
-    </div>
-    {% else %}
-    <p class="pm-empty reveal">First postmortem is being written. Check back soon.</p>
-    {% endif %}
-
-    <div class="pm-teaser-cta reveal">
-      <a class="btn btn-ghost" href="{{ '/postmortem/' | relative_url }}">View all postmortems →</a>
+<section id="products" class="section section-alt">
+  <div class="container">
+    <p class="section-eyebrow reveal">describe('products')</p>
+    <h2 class="section-title reveal">AI-native products for quality and delivery</h2>
+    <div class="products-grid">
+      <a class="product-card reveal" href="{{ '/products/qa-autopilot/' | relative_url }}">
+        <span class="product-kicker">it('turns a spec into a quality plan')</span>
+        <h3>QA Autopilot</h3>
+        <p>Turns a functional specification into a complete, versioned quality plan across API, web, mobile, performance, security and accessibility, from day one.</p>
+        <span class="product-more"><b>✓ passed</b>&emsp;How it works →</span>
+      </a>
+      <a class="product-card reveal" href="{{ '/products/delivery-radar/' | relative_url }}">
+        <span class="product-kicker">it('audits any team in minutes')</span>
+        <h3>Delivery Radar</h3>
+        <p>Audits any team from Jira and GitLab, GitHub or Bitbucket against 23 rules, and returns prioritized findings backed by evidence.</p>
+        <span class="product-more"><b>✓ passed</b>&emsp;How it works →</span>
+      </a>
+      <a class="product-card featured reveal" href="{{ '/products/agentic-qa-xray/' | relative_url }}">
+        <span class="product-kicker">it('traces every failure to Jira')</span>
+        <h3>Agentic QA with Xray, Playwright &amp; AI</h3>
+        <p>Rovo and Xray AI turn user stories into BDD tests, Claude orchestrates through MCP, Playwright runs in Bitbucket Pipelines and every failure becomes a Jira defect.</p>
+        <span class="product-more"><b>✓ passed</b>&emsp;How it works →</span>
+      </a>
     </div>
   </div>
 </section>
@@ -285,6 +243,45 @@ image: /assets/img/profile.jpg
   </div>
 </section>
 
+{% include recommendations.html %}
+
+<!-- POSTMORTEM -->
+<section id="postmortem" class="section">
+  <div class="container">
+    <p class="section-eyebrow reveal">git log --field-notes</p>
+    <h2 class="section-title reveal">Field notes: delivery, quality &amp; AI-native leadership</h2>
+
+    {% assign pm_posts = site.posts | slice: 0, 4 %}
+    {% if pm_posts.size > 0 %}
+    <div class="cl-list">
+      {% for post in pm_posts %}
+      <div class="cl-row reveal">
+        <div class="cl-rail"><div class="cl-dot"></div></div>
+        <a class="cl-card" href="{{ post.url | relative_url }}">
+          <div class="cl-main">
+            <p class="cl-ver">{{ post.date | date: "%Y-%m-%d" }}{% if forloop.first %}&ensp; <span class="cl-head">HEAD</span>{% endif %}</p>
+            <h3>{{ post.title }}</h3>
+            {% if post.subtitle %}<p class="sub">{{ post.subtitle }}</p>{% endif %}
+            {% if post.tags.size > 0 %}
+            <div class="cl-tags">{% for tag in post.tags %}<span>{{ tag }}</span>{% endfor %}</div>
+            {% endif %}
+          </div>
+          {% if post.cover %}
+          <div class="cl-cover"><img src="{{ post.cover | relative_url }}" alt="" loading="lazy" /></div>
+          {% endif %}
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+    {% else %}
+    <p class="pm-empty reveal">First postmortem is being written. Check back soon.</p>
+    {% endif %}
+
+    <div class="pm-teaser-cta reveal">
+      <a class="btn btn-ghost" href="{{ '/postmortem/' | relative_url }}">View all postmortems →</a>
+    </div>
+  </div>
+</section>
 
 </div>
 </div>

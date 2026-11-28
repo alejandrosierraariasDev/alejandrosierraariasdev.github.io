@@ -603,6 +603,11 @@ p,figure,blockquote{margin:0}
   body.railed .ws-nav a:hover{color:var(--text);background:var(--surface-hover)}
   body.railed .ws-nav a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
   body.railed .ws-nav a[aria-current="true"] span{color:var(--accent)}
+  body.railed .ws-nav a.ws-sub{padding:6px 12px 6px 30px;font-size:13px;color:var(--text-faint);position:relative}
+  body.railed .ws-nav a.ws-sub::before{content:"";position:absolute;left:18px;top:0;bottom:0;border-left:1px solid var(--border)}
+  body.railed .ws-nav a.ws-sub[aria-current="true"]::before{border-left-color:var(--accent)}
+  body.railed .ws-nav a.ws-sub[aria-current="true"]{color:var(--accent)}
+  body.railed .ws-nav a.is-parent{color:var(--text)}
   body.railed .ws-progress{height:2px;background:var(--border);margin:14px 12px 0;border-radius:2px;overflow:hidden}
   body.railed .ws-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
   /* the side index carries the navigation, so the header keeps only the logo and the CTA */
