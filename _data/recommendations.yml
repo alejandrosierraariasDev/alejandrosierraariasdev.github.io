@@ -1,0 +1,102 @@
+# LinkedIn recommendations shown in the "In their words" carousel.
+# Source: https://www.linkedin.com/in/alejandro-sierra/details/recommendations/
+# Full text, not shortened. Only recommendations that are visible on LinkedIn.
+# Paragraphs are separated by a blank line.
+# Spanish ones carry an English translation in `text` and the original,
+# verbatim as on LinkedIn, in `original`.
+
+- name: Sergio López Martín
+  initials: SL
+  role: Software Quality Engineer
+  relation: Reported to me directly
+  date: Nov 2026
+  text: |-
+    I'm lucky to work with Alejandro at Sngular, and I recommend him without hesitation.
+
+    What I value most about him is how he treats people. He's genuinely invested in his team's growth, shares what he knows generously, and encourages people to make the leap into automation and into new ways of working with AI. He also always grounds his decisions in data and metrics, not opinions.
+
+    He's always one step ahead: while many are still debating whether to use AI in QA, he has already designed and put into production agentic QA workflows that integrate it with traceability and governance.
+
+    Any team that wants to turn quality into a business advantage would be lucky to have him around.
+
+- name: Francisco Cabrera Cordovilla
+  initials: FC
+  role: QA Engineer
+  relation: Reported to me directly
+  date: Nov 2026
+  text: |-
+    I've been working with Alex for the past year and a half at Sngular, where he is my manager.
+
+    What I value most is his honesty: he always tells you things clearly and respectfully, with the team's growth in mind. On top of that, his deep knowledge of everything he works on makes him the go-to person whenever there's a tough problem to solve.
+
+    He has also been the driving force behind giving our QA team a stronger voice with the client. Thanks to his push, we've been able to go much further and deliver automation initiatives we're really proud of.
+
+    Any team would be lucky to have Alex.
+
+- name: David Cobos Díaz
+  initials: DC
+  role: Software Quality Strategist
+  relation: Reported to me directly
+  date: Nov 2026
+  text: |-
+    I've been extremely lucky to have Alejandro as my direct manager and, above all, my mentor.
+
+    He's a professional with a complete view of the SDLC: he gets involved in business needs, takes care of the team, understands the technical side perfectly and knows how to connect all the pieces so that product development runs as smoothly as possible.
+
+    Alex manages from the inside: he gets into the problems, stays with you, looks for real solutions and boosts the growth of everyone around him.
+  original: |-
+    He tenido la enrome suerte de tener a Alejandro como mi responsable directo y, sobre todo mi mentor.
+
+    Es un profesional con una visión completa del SDLC: se implica en las necesidades de negocio, cuida del equipo, entiende a la perfección la parte técnica y sabe conectar todas las piezas para que todo el desarrollo del producto se lo mas fluido posible.
+
+    Alex gestiona desde dentro, se mete en los problemas, te acompaña, busca soluciones reales y potencia el crecimiento de todos los que están a su alrededor.
+
+- name: Sara Jiménez Carbajal
+  initials: SJ
+  role: Expert Quality Engineer
+  relation: Same team
+  date: Nov 2026
+  text: |-
+    Alejandro is the person you'd always want to work with. He seeks to add value to everything he does and tries to go further, always looking for the best version of himself.
+
+    Meticulous, passionate and committed to his work.
+
+    He has more than enough of what it takes to be a Delivery Manager and QE Lead. He's a safe bet for any project or team.
+
+    Every moment shared with him has been a chance to learn and to put ideas together in search of the best solution to every problem or proposal we came across.
+  original: |-
+    Alejandro es aquella persona con la querrías trabajar siempre. Busca aportar valor a lo que hace e intenta ir más allá, buscando siempre su mejor versión.
+
+    Meticuloso, apasionado y concienciado con su trabajo.
+
+    Tiene cualidades de sobra para desempeñar sus funciones de Delivery Manager y QE Lead. Es una apuesta segura en cualquier proyecto/equipo.
+
+    Cada momento compartido con él ha sido de aprendizaje y de puesta en común para buscar la mejor solución a cada uno de los problemas/propuestas encontrados.
+
+- name: Francisco Jesús Rodríguez López
+  initials: FR
+  role: QA Automation Engineer
+  relation: Reported to me directly
+  date: Nov 2026
+  text: |-
+    Working with Alejandro has given my professional development an enormous boost. Thanks to his guidance and support I've been able to grow and take very important steps in my career, as well as learn a great deal from his experience and the way he manages. I'm very grateful to him for everything he has given me and taught me.
+  original: |-
+    Trabajar con Alejandro ha supuesto un impulso enorme en mi desarrollo profesional. Gracias a su guía y apoyo he podido crecer y dar pasos muy importantes en mi carrera como profesional, además de aprender muchísimo de su experiencia y forma de gestionar. Le estoy muy agradecido por todo lo que me ha aportado y enseñado.
+
+- name: Aarón Júlvez
+  initials: AJ
+  role: .NET Senior Developer
+  relation: Same team
+  date: Apr 2020
+  text: |-
+    Adaptability, commitment and professionalism stand out in Alejandro, along with unwavering dedication in the most adverse situations, constant day-to-day motivation and critical analysis in the most decentralized scenarios.
+
+    His extensive experience dealing with clients makes him more than capable of managing projects, delivering training to third parties and even leading his own team.
+
+    I have seen first-hand how smoothly Alejandro handles priority tasks without disrupting his usual schedule, thanks to his excellent time management and his ability to work under pressure without his always-courteous character ever changing.
+  original: |-
+    Adaptabilidad, implicación y profesionalidad, destacan en Alejandro, entrega inquebrantable ante las situaciones más adversas, motivación constante en el día a día y análisis crítico en las casuísticas más descentralizadas.
+
+    Su enorme experiencia en el campo del trato con clientes, le hace estar más que capacitado para la gestión de proyectos, trainings a terceros e incluso la dirección su propio equipo.
+
+    De primera mano he podido comprobar la fluidez con la que Alejandro, desarrolla tareas prioritarias sin afectar a su agenda habitual, gracias a su excelente gestión del tiempo y su capacidad de trabajar bajo presión sin alterar su carácter siempre correcto.

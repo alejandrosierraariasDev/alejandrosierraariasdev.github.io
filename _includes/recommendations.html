@@ -1,0 +1,51 @@
+<!-- ========== RECOMMENDATIONS (data: _data/recommendations.yml) ========== -->
+<section id="recommendations" class="section">
+  <div class="container">
+    <p class="section-eyebrow reveal">Recommendations</p>
+    <h2 class="section-title reveal">In their words</h2>
+    <p class="recs-lede reveal">What engineers on my teams wrote about working with me, from my LinkedIn recommendations.</p>
+
+    <div class="recs-carousel reveal">
+      <div class="recs-track" id="recsTrack" tabindex="0" role="region" aria-label="Recommendations, scroll horizontally">
+        {% for r in site.data.recommendations %}
+        <article class="rec-card">
+          {% assign paras = r.text | split: "
+
+" %}
+          <blockquote class="rec-text">
+            {% for p in paras %}<p>{{ p }}</p>{% endfor %}
+          </blockquote>
+          {% if r.original %}
+          {% assign oparas = r.original | split: "
+
+" %}
+          <details class="rec-original">
+            <summary>Translated from Spanish · see original</summary>
+            <div lang="es">{% for p in oparas %}<p>{{ p }}</p>{% endfor %}</div>
+          </details>
+          {% endif %}
+          <footer class="rec-who">
+            <span class="rec-avatar" aria-hidden="true">{{ r.initials }}</span>
+            <span>
+              <strong>{{ r.name }}</strong>
+              <span class="rec-meta">{{ r.role }} · {{ r.relation }} · {{ r.date }}</span>
+            </span>
+          </footer>
+        </article>
+        {% endfor %}
+      </div>
+
+      <div class="recs-controls" id="recsControls" hidden>
+        <button type="button" class="recs-btn" id="recsPrev" aria-label="Previous recommendation">←</button>
+        <button type="button" class="recs-btn" id="recsNext" aria-label="Next recommendation">→</button>
+        <div class="recs-dots" id="recsDots" aria-hidden="true"></div>
+      </div>
+    </div>
+
+    <p class="recs-source reveal">
+      <span class="recs-li" aria-hidden="true">in</span>
+      Read them all, with dates, on
+      <a href="https://www.linkedin.com/in/alejandro-sierra/details/recommendations/" target="_blank" rel="noopener">LinkedIn</a>
+    </p>
+  </div>
+</section>

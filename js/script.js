@@ -96,3 +96,36 @@ document.querySelectorAll('.js-mail').forEach(a => {
   const v = a.querySelector('.contact-value');
   if (v) v.textContent = addr;
 });
+
+// ---------- Recommendations carousel ----------
+const recsTrack = document.getElementById('recsTrack');
+if (recsTrack){
+  const controls = document.getElementById('recsControls');
+  const prev = document.getElementById('recsPrev');
+  const next = document.getElementById('recsNext');
+  const dots = document.getElementById('recsDots');
+  const cards = Array.from(recsTrack.children);
+  const step = () => cards[0].offsetWidth + parseFloat(getComputedStyle(recsTrack).columnGap || 20);
+  const smooth = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+
+  dots.innerHTML = cards.map(() => '<i></i>').join('');
+  controls.hidden = false;
+
+  function sync(){
+    const max = recsTrack.scrollWidth - recsTrack.clientWidth;
+    const atEnd = recsTrack.scrollLeft >= max - 4;
+    const i = atEnd ? cards.length - 1 : Math.round(recsTrack.scrollLeft / step());
+    Array.from(dots.children).forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.disabled = recsTrack.scrollLeft <= 4;
+    next.disabled = atEnd;
+  }
+  prev.addEventListener('click', () => recsTrack.scrollBy({ left: -step(), behavior: smooth() }));
+  next.addEventListener('click', () => recsTrack.scrollBy({ left: step(), behavior: smooth() }));
+  recsTrack.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight'){ e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft'){ e.preventDefault(); prev.click(); }
+  });
+  recsTrack.addEventListener('scroll', sync, { passive: true });
+  window.addEventListener('resize', sync);
+  sync();
+}
