@@ -589,36 +589,22 @@ p,figure,blockquote{margin:0}
 .show-more:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
 /* =========================================================
-   Workspace (laptop and up, with JS): side index, one section at a time
+   Side index (laptop and up, with JS): fixed on the left, follows the scroll
    ========================================================= */
 .ws-nav{display:none}
-.ws-pager{display:none}
 @media (min-width:1100px){
-  body.paged{padding-left:244px}
-  body.paged .ws{max-width:var(--maxw);margin:0 auto;padding:40px clamp(16px,5vw,64px) 60px}
-  body.paged .ws-nav{display:block;position:fixed;z-index:800;left:20px;top:96px;width:208px;max-height:calc(100vh - 116px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px 16px}
-  body.paged .ws-nav p{font:500 11px var(--font-mono);color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;padding:0 12px}
-  body.paged .ws-nav a{display:flex;align-items:center;gap:0;padding:9px 12px;border-radius:9px;font:400 14px var(--font-mono);color:var(--text-dim);transition:color .2s,background .2s}
-  body.paged .ws-nav a::before{content:"./";color:var(--text-faint)}
-  body.paged .ws-nav a span{margin-left:auto;padding-left:12px;font-size:12px;color:var(--text-faint)}
-  body.paged .ws-nav a:hover{color:var(--text);background:var(--surface-hover)}
-  body.paged .ws-nav a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
-  body.paged .ws-nav a[aria-current="true"] span{color:var(--accent)}
-  body.paged .ws-progress{height:2px;background:var(--border);margin:14px 12px 0;border-radius:2px;overflow:hidden}
-  body.paged .ws-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s ease}
+  body.railed{padding-left:244px}
+  body.railed .ws-nav{display:block;position:fixed;z-index:800;left:20px;top:96px;width:208px;max-height:calc(100vh - 116px);overflow-y:auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px 10px 16px}
+  body.railed .ws-nav p{font:500 11px var(--font-mono);color:var(--text-faint);letter-spacing:.08em;text-transform:uppercase;margin:0 0 10px;padding:0 12px}
+  body.railed .ws-nav a{display:flex;align-items:center;padding:9px 12px;border-radius:9px;font:400 14px var(--font-mono);color:var(--text-dim);transition:color .2s,background .2s}
+  body.railed .ws-nav a::before{content:"./";color:var(--text-faint)}
+  body.railed .ws-nav a span{margin-left:auto;padding-left:12px;font-size:12px;color:var(--text-faint)}
+  body.railed .ws-nav a:hover{color:var(--text);background:var(--surface-hover)}
+  body.railed .ws-nav a[aria-current="true"]{color:var(--accent);background:var(--accent-soft)}
+  body.railed .ws-nav a[aria-current="true"] span{color:var(--accent)}
+  body.railed .ws-progress{height:2px;background:var(--border);margin:14px 12px 0;border-radius:2px;overflow:hidden}
+  body.railed .ws-progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s ease}
   /* the side index carries the navigation, so the header keeps only the logo and the CTA */
-  body.paged .nav-links{display:none}
-  body.paged .nav-inner{justify-content:space-between}
-  body.paged .ws-panels{min-width:0;min-height:60vh}
-  body.paged .ws-panels>section{display:none;padding:0;background:none}
-  body.paged .ws-panels>section.is-current{display:block;animation:wsIn .4s ease}
-  body.paged .ws-panels>section>.container{max-width:none;padding:0}
-  body.paged .ws-panels .reveal{opacity:1;transform:none}
-  body.paged .ws-panels .contact-inner{padding:56px 40px}
-  body.paged .ws-pager{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px dashed var(--border)}
-  body.paged .ws-pager a{font:500 13px var(--font-mono);color:var(--text-dim);border:1px solid var(--border);border-radius:10px;padding:10px 16px;transition:color .2s,border-color .2s}
-  body.paged .ws-pager a:hover{color:var(--accent);border-color:var(--accent)}
-  body.paged .ws-pager .next{margin-left:auto}
+  body.railed .nav-links{display:none}
+  body.railed .nav-inner{justify-content:space-between}
 }
-@keyframes wsIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){body.paged .ws-panels>section.is-current{animation:none}}
