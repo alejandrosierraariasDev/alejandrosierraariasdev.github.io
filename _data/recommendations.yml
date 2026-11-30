@@ -5,6 +5,20 @@
 # Spanish ones carry an English translation in `text` and the original,
 # verbatim as on LinkedIn, in `original`.
 
+- name: Alejandro Pena
+  initials: AP
+  role: Engineering Manager @Technosylva
+  relation: Mentor
+  date: Nov 2026
+  text: |-
+    During the years we overlapped at Sngular, Alex was an undisputed reference within the QA practice. He stands out for an uncommon and enormously valuable combination of skills: a very strong technical foundation together with a real calling for leadership, always focused on looking after and developing the talent in his team.
+
+    Faced with any critical process, Alex gives you a practically absolute guarantee, thanks to the rigour you know he will apply and the reliability and quality of his work. He is, without a doubt, the kind of professional you can place your full trust in and that I would always want to have on my team.
+  original: |-
+    Durante los años que coincidimos en Sngular, Alex fue un referente indiscutible dentro de la práctica de QA. Destaca por una combinación de capacidades poco común y de enorme valor: una base técnica muy fuerte unida a una gran vocación de liderazgo, enfocada siempre en cuidar y desarrollar el talento de su equipo.
+
+    Ante cualquier proceso crítico, Alex te ofrece una garantía prácticamente absoluta gracias al rigor que sabes que va a aplicar, la seguridad y la calidad de su trabajo. Es, sin duda, el tipo de profesional en el que depositar plena confianza y al que siempre querría tener en mi equipo.
+
 - name: Sergio López Martín
   initials: SL
   role: Software Quality Engineer
